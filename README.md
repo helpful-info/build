@@ -43,7 +43,31 @@ Whenever there are changes to this action that will change the output significan
 #### `publicUrl` (optional)
 
 Specifies the public URL where your instance will be deployed.  
-If not provided, the action will attempt to infer it from the repository name and workflow context.
+If not provided, the action will attempt to infer it from the repository and wether GitHub Pages is being used/configured.
+
+Always use the full URL, including `https://`.
+
+#### Example: Use your own custom sub-domain
+
+```yaml
+- name: 'Build HIA-instance'
+  uses: helpful-info/build@v1
+  with: 
+    publicUrl: 'https://faq.example.org/'
+```
+
+**Note:** The configuration of using the custom sub-domain for GitHub Pages is out-of-scope for this action and should be handled separately, _before_ deployment.
+
+#### Example: Use a specific sub-folder on an external host
+
+```yaml
+- name: 'Build HIA-instance'
+  uses: helpful-info/build@v1
+  with: 
+    publicUrl: 'https://example.org/projects/my-instance/'
+```
+
+**Note:** Deployment of the build-artifacts to the specified sub-folder is out-of-scope for this action and should be handled separately, _after_ the build.
 
 #### `includePublicFiles` (optional)
 
