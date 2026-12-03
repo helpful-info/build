@@ -11,7 +11,7 @@ This action supports the following versions of the [Helpful-Information App](htt
 
 | `helpful-information` | Node.js | GitHub Action: `build` |
 | --------------------- | ------- | ---------------------- |
-| `v26.11.0`            | `v24`   | `v1`                   |
+| `v26.12.0`            | `v24`   | `v1`                   |
 
 ## Usage
 
@@ -24,9 +24,9 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - name: 'Build HIA-instance'
+      - name: "Build HIA-instance"
         uses: helpful-info/build@v1
-        with: 
+        with:
           includePublicFiles: true
           # ... And/or specify other options; See below.
 ```
@@ -50,10 +50,10 @@ Always use the full URL, including `https://`.
 #### Example: Use your own custom sub-domain
 
 ```yaml
-- name: 'Build HIA-instance'
+- name: "Build HIA-instance"
   uses: helpful-info/build@v1
-  with: 
-    publicUrl: 'https://faq.example.org/'
+  with:
+    publicUrl: "https://faq.example.org/"
 ```
 
 **Note:** The configuration of using the custom sub-domain for GitHub Pages is out-of-scope for this action and should be handled separately, _before_ deployment.
@@ -61,10 +61,10 @@ Always use the full URL, including `https://`.
 #### Example: Use a specific sub-folder on an external host
 
 ```yaml
-- name: 'Build HIA-instance'
+- name: "Build HIA-instance"
   uses: helpful-info/build@v1
-  with: 
-    publicUrl: 'https://example.org/projects/my-instance/'
+  with:
+    publicUrl: "https://example.org/projects/my-instance/"
 ```
 
 **Note:** Deployment of the build-artifacts to the specified sub-folder is out-of-scope for this action and should be handled separately, _after_ the build.
@@ -75,9 +75,9 @@ Specifies whether to include public files in the build output.
 Defaults to `true` if not provided; To disable, use:
 
 ```yaml
-- name: 'Build HIA-instance (without public-folder)'
+- name: "Build HIA-instance (without public-folder)"
   uses: helpful-info/build@v1
-  with: 
+  with:
     includePublicFiles: false
 ```
 
