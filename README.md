@@ -7,7 +7,7 @@ It tries to handle common build tasks and configurations automatically, reducing
 
 ## Supported version(s)
 
-This action supports the following versions of the [Helpful-Information App](https://github.com/rodekruis/helpful-information/releases):
+This action supports the following [versions/releases of the Helpful-Information App](https://github.com/rodekruis/helpful-information/releases):
 
 | `helpful-information` | Node.js | GitHub Action: `build` |
 | --------------------- | ------- | ---------------------- |
@@ -24,7 +24,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - name: "Build HIA-instance"
+      - name: 'Build HIA-instance'
         uses: helpful-info/build@v1
         with:
           includePublicFiles: true
@@ -42,7 +42,7 @@ Whenever there are changes to this action that will change the output significan
 
 #### `publicUrl` (optional)
 
-Specifies the public URL where your instance will be deployed.  
+Specify the public URL where your instance will be deployed.  
 If not provided, the action will attempt to infer it from the repository and wether GitHub Pages is being used/configured.
 
 Always use the full URL, including `https://`.
@@ -50,10 +50,10 @@ Always use the full URL, including `https://`.
 #### Example: Use your own custom sub-domain
 
 ```yaml
-- name: "Build HIA-instance"
+- name: 'Build HIA-instance'
   uses: helpful-info/build@v1
   with:
-    publicUrl: "https://faq.example.org/"
+    publicUrl: 'https://faq.example.org/'
 ```
 
 **Note:** The configuration of using the custom sub-domain for GitHub Pages is out-of-scope for this action and should be handled separately, _before_ deployment.
@@ -61,21 +61,21 @@ Always use the full URL, including `https://`.
 #### Example: Use a specific sub-folder on an external host
 
 ```yaml
-- name: "Build HIA-instance"
+- name: 'Build HIA-instance'
   uses: helpful-info/build@v1
   with:
-    publicUrl: "https://example.org/projects/my-instance/"
+    publicUrl: 'https://example.org/projects/my-instance/'
 ```
 
 **Note:** Deployment of the build-artifacts to the specified sub-folder is out-of-scope for this action and should be handled separately, _after_ the build.
 
 #### `includePublicFiles` (optional)
 
-Specifies whether to include public files in the build output.  
+Specify whether to include public files in the build output.  
 Defaults to `true` if not provided; To disable, use:
 
 ```yaml
-- name: "Build HIA-instance (without public-folder)"
+- name: 'Build HIA-instance (without public-folder)'
   uses: helpful-info/build@v1
   with:
     includePublicFiles: false

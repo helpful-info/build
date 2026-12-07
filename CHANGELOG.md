@@ -3,6 +3,15 @@
 All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/).  
+Each section should have a heading indicating the type of change:
+
+```plain
+### Added
+### Changed
+### Fixed
+### Removed
+```
+
 This project uses the [Semantic Versioning](https://semver.org/)-format: `MAJOR.MINOR.PATCH`.
 
 ---

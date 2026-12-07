@@ -2,6 +2,7 @@
 # See: https://github.com/DavidAnson/markdownlint/blob/main/README.md#rules--aliases
 
 line-length: false
-code-block-style: fenced
+code-block-style:
+  style: fenced
 no-duplicate-heading:
   siblings_only: true
