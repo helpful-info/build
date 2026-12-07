@@ -20,11 +20,8 @@ This project uses the [Semantic Versioning](https://semver.org/)-format: `MAJOR.
 
 ### Added
 
-### Changed
-
-### Fixed
-
-### Removed
+- Support for specifying a working directory to create the build in.  
+  See: [README / Options / `workingDirectory` (optional)](README.md#workingdirectory-optional)
 
 ## [`v1.0.0`](https://github.com/rodekruis/helpful-info/build/releases/tag/v1.0.0)
 

@@ -81,6 +81,20 @@ Defaults to `true` if not provided; To disable, use:
     includePublicFiles: false
 ```
 
+#### `workingDirectory` (optional)
+
+Specify a custom directory in your repository to build the HIA-instance in. (Do _**NOT**_ end with a slash!)  
+If not provided, the root of your repository will be used.
+
+Make sure the specified directory contains [a valid `package.json`-file](https://github.com/helpful-info/template/blob/main/package.json) with a supported `helpful-information`-dependency.
+
+```yaml
+- name: 'Build HIA-instance in a specific directory'
+  uses: helpful-info/build@v1
+  with:
+    workingDirectory: 'docs/my-hia-instance'
+```
+
 ---
 
 ## Contribute

@@ -18,6 +18,10 @@ inputs:
     description: 'Whether to include the `public`-folder in the build of the instance.'
     required: false
     default: true
+  workingDirectory:
+    description: 'The directory in the current repository to build the HIA-instance in.'
+    required: false
+    default: ''
 
 runs:
   using: 'composite'
@@ -34,13 +38,14 @@ runs:
     - name: Set up Node.js version
       uses: actions/setup-node@v7
       with:
-        node-version-file: 'package.json'
+        node-version-file: '${{ inputs.workingDirectory }}/package.json'
         cache: 'npm'
-        cache-dependency-path: 'package.json'
+        cache-dependency-path: '${{ inputs.workingDirectory }}/package.json'
 
     - name: Detect GitHub Pages URL
       if: inputs.publicURL == ''
       shell: bash
+      working-directory: '${{ inputs.workingDirectory }}/'
       env:
         GH_TOKEN: ${{ github.token }}
       run: |
@@ -51,6 +56,7 @@ runs:
     - name: Use provided public URL
       if: inputs.publicURL != ''
       shell: bash
+      working-directory: '${{ inputs.workingDirectory }}/'
       env:
         HIA_PUBLIC_URL: ${{ inputs.publicURL }}
       run: |
@@ -59,6 +65,7 @@ runs:
 
     - name: 'Decide base-HREF build-flag'
       shell: bash
+      working-directory: '${{ inputs.workingDirectory }}/'
       run: |
         node --input-type=module <<'EOF'
         import { appendFileSync } from 'node:fs';
@@ -85,17 +92,19 @@ runs:
 
     - name: Install local
       shell: bash
+      working-directory: '${{ inputs.workingDirectory }}/'
       run: |
         npm install --no-save
 
     - name: Set-up helpful-information
       shell: bash
+      working-directory: '${{ inputs.workingDirectory }}/'
       run: |
         mv node_modules/helpful-information ./
 
     - name: Install helpful-information
       shell: bash
-      working-directory: 'helpful-information'
+      working-directory: '${{ inputs.workingDirectory }}/helpful-information'
       run: |
         npm ci --no-fund --no-audit
       env:
@@ -103,7 +112,7 @@ runs:
 
     - name: Build
       shell: bash
-      working-directory: 'helpful-information'
+      working-directory: '${{ inputs.workingDirectory }}/helpful-information'
       env:
         # See all variables: https://github.com/rodekruis/helpful-information/blob/main/.env.example
         GOOGLE_SHEETS_API_KEY: '${{ env.GOOGLE_SHEETS_API_KEY }}'
@@ -114,11 +123,13 @@ runs:
 
     - name: Add 404.html
       shell: bash
+      working-directory: '${{ inputs.workingDirectory }}/'
       run: |
         cp www/index.html www/404.html
 
     - name: Add generic, public files
       if: inputs.includePublicFiles == 'true'
       shell: bash
+      working-directory: '${{ inputs.workingDirectory }}/'
       run: |
         cp -R -v public/. www/
