@@ -21,7 +21,7 @@ inputs:
   workingDirectory:
     description: 'The directory in the current repository to build the HIA-instance in.'
     required: false
-    default: ''
+    default: '.'
 
 runs:
   using: 'composite'
