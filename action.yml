@@ -17,7 +17,7 @@ inputs:
   includePublicFiles:
     description: 'Whether to include the `public`-folder in the build of the instance.'
     required: false
-    default: true
+    default: 'true'
   workingDirectory:
     description: 'The directory in the current repository to build the HIA-instance in.'
     required: false
@@ -51,7 +51,7 @@ runs:
       run: |
         set -euo pipefail
         public_url="$(gh api repos/"$GITHUB_REPOSITORY"/pages --jq '.html_url')"
-        echo "HIA_PUBLIC_URL=$public_url" >> "$GITHUB_ENV"
+        printf "HIA_PUBLIC_URL=%s\n" "$public_url" >> "$GITHUB_ENV"
 
     - name: Use provided public URL
       if: inputs.publicURL != ''
@@ -60,10 +60,10 @@ runs:
       env:
         HIA_PUBLIC_URL: ${{ inputs.publicURL }}
       run: |
-        echo "The public URL is: $HIA_PUBLIC_URL"
-        echo "HIA_PUBLIC_URL=$HIA_PUBLIC_URL" >> "$GITHUB_ENV"
+        printf "The public URL is: %s\n" "$HIA_PUBLIC_URL"
+        printf "HIA_PUBLIC_URL=%s\n" "$HIA_PUBLIC_URL" >> "$GITHUB_ENV"
 
-    - name: 'Decide base-HREF build-flag'
+    - name: Decide base-HREF build-flag
       shell: bash
       working-directory: '${{ inputs.workingDirectory }}/'
       run: |
