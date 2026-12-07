@@ -43,7 +43,7 @@ runs:
         cache-dependency-path: '${{ inputs.workingDirectory }}/package.json'
 
     - name: Detect GitHub Pages URL
-      if: inputs.publicURL == ''
+      if: env.HIA_PUBLIC_URL == '' && inputs.publicURL == ''
       shell: bash
       working-directory: '${{ inputs.workingDirectory }}/'
       env:
@@ -54,7 +54,7 @@ runs:
         printf "HIA_PUBLIC_URL=%s\n" "$public_url" >> "$GITHUB_ENV"
 
     - name: Use provided public URL
-      if: inputs.publicURL != ''
+      if: env.HIA_PUBLIC_URL == '' && inputs.publicURL != ''
       shell: bash
       working-directory: '${{ inputs.workingDirectory }}/'
       env:
